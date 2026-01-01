@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Tree</title>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <h1>Family Tree</h1>
+
+    <form action="/add" method="post">
+        <input type="text" name="name" placeholder="Member Name" required>
+        <input type="number" name="parent_id" placeholder="Parent ID (optional)">
+        <button type="submit">Add Member</button>
+    </form>
+
+    <div id="main">
+        <div id="treeContainer"></div>
+        <aside id="sidebar">
+            <h2>Summary</h2>
+            <div id="summaryList"></div>
+        </aside>
+    </div>
+</body>
+</html>
